@@ -1,0 +1,5 @@
+#include "game_entity.h"
+
+void fn_800F1DC4(GameEntity* entity) {
+    entity->kind90 = 1;
+}

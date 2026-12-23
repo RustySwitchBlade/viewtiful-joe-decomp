@@ -1,0 +1,30 @@
+#include "game.h"
+
+typedef struct SoundEntry {
+    u8 pad0[0xE];
+    u16 link;
+    u8 pad10[8];
+} SoundEntry;
+
+typedef struct SoundBank {
+    s32 count;
+    SoundEntry *entries;
+    u8 pad8[0x18];
+} SoundBank;
+
+extern SoundBank lbl_802DDEB4[];
+
+/* An entry with a non-zero link stands for another one: bank in the top four bits, index in the low twelve.
+   Follows the links and returns the bank of the last entry. */
+SoundBank *fn_80126A34(u32 bank, u32 index) {
+    for (;;) {
+        SoundEntry *entry = &lbl_802DDEB4[bank].entries[index];
+        u32 link = entry->link;
+
+        if (link == 0) {
+            return &lbl_802DDEB4[bank];
+        }
+        bank = link >> 12;
+        index = link & 0xFFF;
+    }
+}

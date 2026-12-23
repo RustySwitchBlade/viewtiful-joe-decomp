@@ -1,0 +1,46 @@
+# IDE folders
+.idea/
+.vs/
+
+# Caches
+__pycache__
+.mypy_cache
+.cache/
+
+# Original files
+orig/*/*
+!orig/*/.gitkeep
+*.dol
+*.iso
+*.gcm
+*.rvz
+*.ciso
+*.rel
+*.elf
+*.o
+*.map
+*.MAP
+
+# Build files
+build/
+.ninja_*
+build.ninja
+
+# decompctx output
+ctx.*
+*.ctx
+
+# Generated configs
+objdiff.json
+compile_commands.json
+
+# Left behind by a ProDG compile that was killed
+/*.i
+/*.s
+
+# Miscellaneous
+/*.txt
+*.exe
+
+# Your own unfinished drafts (tools/match_search.py and tools/autogen_game.py read them)
+parked/

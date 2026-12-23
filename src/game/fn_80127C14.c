@@ -1,0 +1,75 @@
+#include "game.h"
+
+extern u8 lbl_80205630[]; extern u8 lbl_802056B0[]; extern u8 lbl_802056C0[];
+extern u8 lbl_802056D0[]; extern u8 lbl_802056E0[]; extern u8 lbl_802056F0[];
+extern u8 lbl_80205790[]; extern u8 lbl_802057A0[]; extern u8 lbl_802058A8[];
+extern u8 lbl_802058B4[]; extern u8 lbl_802058C0[]; extern u8 lbl_802058CC[];
+extern u8 lbl_802058D8[]; extern u8 lbl_802058F0[]; extern u8 lbl_80205904[];
+extern u8 lbl_8020591C[]; extern u8 lbl_80205934[]; extern u8 lbl_8020594C[];
+extern u8 lbl_80205964[]; extern u8 lbl_80205974[]; extern u8 lbl_80205984[];
+extern u8 lbl_80205994[]; extern u8 lbl_802059A4[]; extern u8 lbl_802059B4[];
+extern u8 lbl_802059C4[]; extern u8 lbl_802059D4[]; extern u8 lbl_802059E4[];
+extern u8 lbl_802059F4[]; extern u8 lbl_80205A08[]; extern u8 lbl_80205A1C[];
+extern u8 lbl_80205A2C[]; extern u8 lbl_80205A3C[]; extern u8 lbl_80205A4C[];
+extern u8 lbl_80205A60[]; extern u8 lbl_802DE2B4[]; extern u8 lbl_802EACE4[];
+extern u8 lbl_8030B220[]; extern s32 lbl_802D95D4[];
+void fn_800C2610();
+void *fn_80125A48(s32);
+void fn_80128218(void *, s32, s32);
+void fn_801282E4(void *, s32, s32);
+
+void fn_80127C14(void) {
+    u8 *global = lbl_8030B220;
+    u8 *table_index = global + 0x14;
+    s32 stride = *(s16 *)(global + 0x20) * 0x10;
+    u8 *table = lbl_802DE2B4 + *(s16 *)(table_index + (s8)global[1] * 2) * 0x10;
+    u8 *array = (u8 *)*(u32 *)(table + 4);
+    u8 *pool = (u8 *)*(u32 *)(table + 8);
+    s32 index;
+    u8 *entry;
+    s32 y;
+    u8 *record;
+    y = 0x54;
+    array += stride;
+    index = *(s32 *)(pool + *(s16 *)array * 4);
+    entry = pool + index;
+
+    fn_80128218(global, 0x18, 0x54);
+    record = fn_80125A48(*(s32 *)(global + 0x10));
+    if (record == NULL) record = lbl_802EACE4;
+    fn_800C2610(0x18, 0x54, 0, 1, lbl_802058D8, *(u16 *)record, lbl_802D95D4[0]);
+    fn_800C2610(0x18, 0x62, 0, 1, lbl_802058F0, (s8)record[9], (s8)record[0xA]);
+    fn_800C2610(0x18, 0x70, 0, 1, lbl_80205904, *(u8 *)(record + 0x24), *(s32 *)(record + 0x18), (s8)record[0x97]);
+    fn_800C2610(0x18, 0x7E, 0, 1, lbl_8020591C, (s8)record[0x98], (s8)record[0x99], (s8)record[0x9A]);
+    fn_800C2610(0x18, 0x8C, 0, 1, lbl_80205934, (s8)record[0x9D], (s8)record[0x9E], (s8)record[0x9F]);
+    fn_800C2610(0x18, 0x9A, 0, 1, lbl_8020594C, *(s16 *)(record + 0x90), *(s16 *)(record + 0x92), *(s16 *)(record + 0x94));
+    fn_800C2610(0x18, 0xB6, 0, 1, lbl_80205964, *(u32 *)(record + 0x88));
+    fn_800C2610(0x18, 0xC4, 0, 1, lbl_80205974, *(u32 *)(record + 0x8C));
+    fn_800C2610(0x18, 0xE0, 0, 1, lbl_80205984, *(u32 *)(record + 0x7C));
+    fn_800C2610(0x18, 0xEE, 0, 1, lbl_80205994, *(u32 *)(record + 0x80));
+    fn_800C2610(0x18, 0xFC, 0, 1, lbl_802059A4, *(u32 *)(record + 0x84));
+    fn_800C2610(0x18, 0x118, 0, 1, lbl_802059B4, *(u32 *)(record + 0x5C));
+    fn_800C2610(0x18, 0x126, 0, 1, lbl_802059C4, *(u32 *)(record + 0x58));
+    fn_800C2610(0xD0, 0x54, 0, 1, lbl_802059D4, *(s16 *)array);
+    fn_800C2610(0xD0, 0x62, 0, 1, lbl_802056E0, (s8)array[6]);
+    fn_800C2610(0xD0, 0x70, 0, 1, lbl_802056F0, (s8)array[4]);
+    fn_800C2610(0xD0, 0x7E, 0, 1, lbl_802059E4, (s8)array[3]);
+    if (*(u16 *)(array + 0xC) & 1) fn_800C2610(0xD0, 0x8C, 0, 1, lbl_802059F4);
+    else fn_800C2610(0xD0, 0x8C, 0, 1, lbl_80205A08);
+    fn_800C2610(0xD0, 0x9A, 0, 1, lbl_80205630, (s8)array[2]);
+    fn_800C2610(0xD0, y + 0x54, 0, 1, lbl_80205A1C, (s8)array[0xA]);
+    fn_800C2610(0xD0, 0xB6, 0, 1, lbl_802056B0, (s8)array[8]);
+    fn_800C2610(0xD0, 0xC4, 0, 1, lbl_802056C0, (s8)array[9]);
+    fn_800C2610(0xD0, 0xD2, 0, 1, lbl_80205A2C, (s8)array[7]);
+    fn_800C2610(0xD0, 0xE0, 0, 1, lbl_802056D0, (s8)array[5]);
+    fn_800C2610(0xD0, 0xEE, 0, 1, lbl_80205790, (s8)array[0xE]);
+    fn_800C2610(0xD0, 0xFC, 0, 1, lbl_802057A0, (s8)array[0xF]);
+    fn_800C2610(0xD0, 0x118, 0, 1, lbl_80205A3C, *(u32 *)(entry + 0xC));
+    if (*(u32 *)entry & 4) fn_800C2610(0xD0, 0x126, 0, 1, lbl_80205A4C);
+    else fn_800C2610(0xD0, 0x126, 0, 1, lbl_80205A60);
+    fn_801282E4(global, 0xD0, 0x54);
+    fn_800C2610(0xD0, 0x16C, 0, 1, lbl_802058A8, *(s16 *)(record + 0x44));
+    fn_800C2610(0xD0, 0x17A, 0, 1, lbl_802058B4, *(s16 *)(record + 0x46));
+    fn_800C2610(0xD0, 0x196, 0, 1, lbl_802058C0, *(s16 *)(record + 0x4E));
+    fn_800C2610(0xD0, 0x1A4, 0, 1, lbl_802058CC, *(s16 *)(record + 0x4C));
+}
