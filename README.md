@@ -166,14 +166,16 @@ these documents.
 
 ## How the work was done
 
-**AI coding agents did nearly all of it:** the reconstructed C, the tools and the documents. Claude Code, Codex and OpenCode
-were used. A person set the goals and the rules, approved changes to the checking tools, and decided the exceptions.
+**AI coding agents did nearly all of it. I have next to no programming knowledge. Agents made nearly all of it** the reconstructed C, the tools and the documents. Claude Code, Codex and OpenCode (Deepseek)
+were used. I set the goals and the rules, approved changes to the checking tools, and decided the exceptions.
 Of the project's 2,710 commits, 2,493 name an agent as co-author. That history is not published.
 
 The work ran from 30 October to 23 December 2026. Programs decided what counted, not the agents. The rule was
 that a function counts only when the whole game, rebuilt with it, still has the right hash. On the last two days the code
 went from 51% to 99.998%, with many agents working in parallel in private copies. That built on seven weeks of headers,
-notes, tools and solved functions.
+notes, tools and solved functions. I would say that this sudden jump came from the recent update in Opus' capabilties. 
+
+Running a bench mark with Opus 5.6 and Fable 5.2, both on high effort, for Decomp work, Opus is the significantly better choice. It is faster and cheaper. Opus beat Fable in all but 1 of the hardest functions left in the game. 
 
 Two things follow from this for you as a reader:
 
